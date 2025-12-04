@@ -1,0 +1,59 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}My Portfolio{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <h2>Hello, {{ user.username }}!</h2>
+    <p>Here are your projects.</p>
+  </section>
+
+  <section class="projects-grid">
+    {% for project in projects %}
+      <article class="project-card">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" style="display: block;">
+        {% endif %}
+        <h3><a href="{% url 'project_detail' project.pk %}">{{ project.title }}</a></h3>
+        <p>{{ project.subtitle }}</p>
+        <div class="project-links">
+          {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank">Live</a>
+          {% endif %}
+          {% if project.source_url %}
+            <a href="{{ project.source_url }}" target="_blank">Code</a>
+          {% endif %}
+        </div>
+        <form method="post" action="{% url 'delete_project' project.pk %}" class="delete-form" onsubmit="return confirm('Are you sure you want to delete this project?');">
+          {% csrf_token %}
+          <button type="submit" class="btn-delete-icon" title="Delete project">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 6H5H17M8 6V4C8 3.46957 8.21071 2.96086 8.58579 2.58579C8.96086 2.21071 9.46957 2 10 2C10.5304 2 11.0391 2.21071 11.4142 2.58579C11.7893 2.96086 12 3.46957 12 4V6M15 6V16C15 16.5304 14.7893 17.0391 14.4142 17.4142C14.0391 17.7893 13.5304 18 13 18H7C6.46957 18 5.96086 17.7893 5.58579 17.4142C5.21071 17.0391 5 16.5304 5 16V6H15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </article>
+    {% empty %}
+      <div class="empty-state">
+        <p>No projects yet.</p>
+        <a href="{% url 'create_project' %}" class="btn-add-large">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Add Your First Project
+        </a>
+      </div>
+    {% endfor %}
+    {% if projects %}
+      <article class="project-card add-card">
+        <a href="{% url 'create_project' %}" class="add-project-link">
+          <svg width="48" height="48" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 4V16M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Add New Project</span>
+        </a>
+      </article>
+    {% endif %}
+  </section>
+{% endblock %}

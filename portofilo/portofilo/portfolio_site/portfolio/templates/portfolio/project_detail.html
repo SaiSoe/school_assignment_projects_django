@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block title %}{{ project.title }} | My Portfolio{% endblock %}
+
+{% block content %}
+  <article class="project-detail">
+    <h2>{{ project.title }}</h2>
+    <p class="subtitle">{{ project.subtitle }}</p>
+    {% if project.image %}
+      <img src="{{ project.image.url }}" alt="{{ project.title }}">
+    {% endif %}
+    <p>{{ project.description }}</p>
+
+    <div class="project-links">
+      {% if project.live_url %}
+        <a href="{{ project.live_url }}" target="_blank">View Live</a>
+      {% endif %}
+      {% if project.source_url %}
+        <a href="{{ project.source_url }}" target="_blank">View Source</a>
+      {% endif %}
+    </div>
+
+    <p><a href="{% url 'home' %}">&larr; Back to projects</a></p>
+  </article>
+{% endblock %}
